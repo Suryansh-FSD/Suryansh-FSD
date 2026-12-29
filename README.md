@@ -20,4 +20,9 @@ A few of my contributions across [Kenri](https://github.com/SynthReaper/Kenri/pu
 **Tools I use** · TypeScript, React, Next.js, Python, PostgreSQL and Supabase
 
 <!-- recent -->
+### Recently updated merged PRs
+
+- [phravins/QuantumBilling #262](https://github.com/phravins/QuantumBilling/pull/262)
+- [SynthReaper/Kenri #378](https://github.com/SynthReaper/Kenri/pull/378)
+- [TGW-Innovators/EventBuddy-TGW #335](https://github.com/TGW-Innovators/EventBuddy-TGW/pull/335)
 <!-- end -->
