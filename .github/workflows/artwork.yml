@@ -1,0 +1,45 @@
+name: Contribution artwork
+on:
+  push:
+    paths: ['.github/workflows/artwork.yml']
+  schedule:
+    - cron: '37 4 * * 2'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: Platane/snk@d8f6715049803e982ee5ff501b6b9b7d5deeb09b
+        with:
+          github_user_name: Suryansh-FSD
+          outputs: |
+            dist/light.svg?color_snake=#0969da&color_dots=#ebedf0,#c8d3df,#8799ac,#415469,#101820
+            dist/dark.svg?palette=github-dark&color_snake=#70bcff&color_dots=#202630,#445062,#718196,#acbac9,#f4f8fc
+      - uses: actions/upload-artifact@v4
+        with:
+          name: charts
+          path: dist/*.svg
+          if-no-files-found: error
+  publish:
+    needs: draw
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          name: charts
+          path: activity
+      - run: |
+          test -s activity/light.svg && test -s activity/dark.svg || exit 1
+          git add activity/light.svg activity/dark.svg
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh contribution artwork'
+          git push
