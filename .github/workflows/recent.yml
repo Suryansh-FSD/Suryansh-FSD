@@ -1,0 +1,37 @@
+name: Update public contributions
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '21 3 * * 1'
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          gh api -X GET search/issues -f q='is:pr is:merged is:public author:Suryansh-FSD -user:Suryansh-FSD' -f sort=updated -f per_page=3 > "$RUNNER_TEMP/prs.json"
+          python3 - <<'PY'
+          import json, os, pathlib, re
+          prs=json.load(open(os.environ['RUNNER_TEMP']+'/prs.json'))['items']
+          lines=[]
+          for pr in prs:
+              url=pr['html_url']
+              if re.fullmatch(r'https://github.com/[\w.-]+/[\w.-]+/pull/\d+',url):
+                  _,_,_,owner,repo,_,num=url.split('/')
+                  lines.append(f'- [{owner}/{repo} #{num}]({url})')
+          if lines:
+              p=pathlib.Path('README.md')
+              a,rest=p.read_text().split('<!-- recent -->')
+              _,b=rest.split('<!-- end -->')
+              p.write_text(a+'<!-- recent -->\n### Recently updated merged PRs\n\n'+'\n'.join(lines)+'\n<!-- end -->'+b)
+          PY
+          git diff --quiet README.md && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh public contributions' -- README.md
+          git push
