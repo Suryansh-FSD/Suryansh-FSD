@@ -91,7 +91,7 @@ for name in ['Cloud-Wise','AgriDOST','RupeeOS','StarSight']:
  s=Path('studio/'+n+'.svg').read_text().replace('560 202','560 260').split('</svg>')[0]
  primary=(r['primaryLanguage'] or {}).get('name','Code')
  if n=='CloudWise':
-  s=s.replace('560 260','1000 260').replace('translate(447 101)','translate(853 123) scale(1.35)').replace('y="98"','y="83"').replace('y="141"','y="132"').replace('Cloud cost modelling','Compare cloud service models and estimate monthly costs.')
+  s=s.replace('560 260','1000 260').replace('translate(447 101)','translate(853 123) scale(1.35)').replace('y="98"','y="83"').replace('y="141"','y="132"').replace('Cloud cost modelling','Compare cloud models and monthly costs.')
   s+=text(36,208,primary+'    /    '+str(r['stargazerCount'])+' stars    /    '+str(r['forkCount'])+' forks',24,muted)
   save(n,s)
   continue
