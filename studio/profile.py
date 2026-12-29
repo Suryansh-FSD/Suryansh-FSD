@@ -49,7 +49,7 @@ def avatar(x,y,d):
  return f'<clipPath id="portrait"><circle cx="{x+d/2}" cy="{y+d/2}" r="{d/2}"/></clipPath><image x="{x}" y="{y}" width="{d}" height="{d}" clip-path="url(#portrait)" xlink:href="{photo}"/>'
 s=Path('studio/eclipse.svg').read_text().split('<text x="65"')[0].replace('<svg ','<svg xmlns:xlink="http://www.w3.org/1999/xlink" ')
 s+=avatar(48,65,140)+text(214,88,'@Suryansh-FSD',26,blue,600)+text(210,156,'Suryansh Dixit',65,white,700)+text(215,201,'Full-stack development  /  Data science',27,muted)
-s+=text(938,193,stars,58,white,700,'middle')+text(938,230,'Total stars',24,muted,400,'middle')
+s+=text(938,170,stars,58,white,700,'middle')+text(938,205,'Total stars',24,muted,400,'middle')
 for i,v in enumerate(['TypeScript','JavaScript','Python','C++']):
  x=48+i*177
  s+=box(x,249,164,50,'#101927',25,'#334c68')+text(x+82,282,v,24,white,600,'middle')
@@ -90,5 +90,10 @@ for name in ['Cloud-Wise','AgriDOST','RupeeOS','StarSight']:
  n=name.replace('-','')
  s=Path('studio/'+n+'.svg').read_text().replace('560 202','560 260').split('</svg>')[0]
  primary=(r['primaryLanguage'] or {}).get('name','Code')
+ if n=='CloudWise':
+  s=s.replace('560 260','1000 260').replace('translate(447 101)','translate(853 123) scale(1.35)').replace('y="98"','y="83"').replace('y="141"','y="132"').replace('Cloud cost modelling','Compare cloud service models and estimate monthly costs.')
+  s+=text(36,208,primary+'    /    '+str(r['stargazerCount'])+' stars    /    '+str(r['forkCount'])+' forks',24,muted)
+  save(n,s)
+  continue
  s+=text(36,227,primary,22,muted)+text(525,227,f"{r['stargazerCount']} stars   /   {r['forkCount']} forks",22,muted,400,'end')
  save(n,s)
