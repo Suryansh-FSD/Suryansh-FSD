@@ -20,12 +20,14 @@ I study computer science and data science at **ABES Engineering College**. I bui
 
 ### Open source
 
+<img src="activity/orbit.svg" width="100%" alt="GitHub activity over the past year. Each bright star marks a day with contributions." />
+
 - [Kenri](https://github.com/SynthReaper/Kenri/pull/359) · Expanded fuzz testing and saved freshness reports in CI.
 - [HealthGuard](https://github.com/chetanr-25/HealthGuard-main/pull/21) · Moved health risk analysis and smart reminders to the server.
 - [EventBuddy](https://github.com/TGW-Innovators/EventBuddy-TGW/pull/292) · Fixed guest registration and added a redirect test.
 
 <details>
-<summary>Recent pull requests</summary>
+<summary>Recent pull requests and contribution snake</summary>
 
 <!-- recent -->
 ### Recently updated merged PRs
@@ -35,9 +37,9 @@ I study computer science and data science at **ABES Engineering College**. I bui
 - [TGW-Innovators/EventBuddy-TGW #335](https://github.com/TGW-Innovators/EventBuddy-TGW/pull/335)
 <!-- end -->
 
-</details>
-
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./activity/dark.svg" />
   <img src="./activity/light.svg" width="100%" alt="An animated snake traces my GitHub contribution calendar" />
 </picture>
+
+</details>
