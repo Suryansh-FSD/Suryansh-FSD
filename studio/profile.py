@@ -41,12 +41,10 @@ def save(name,s):
  s+='</svg>'
  ET.fromstring(s)
  (out/(name+'.svg')).write_text(s)
-with urllib.request.urlopen(u['avatarUrl'],timeout=30) as resp:
- mime=resp.headers.get_content_type()
- assert mime in ['image/png','image/jpeg','image/webp','image/gif']
- photo='data:'+mime+';base64,'+base64.b64encode(resp.read()).decode()
+photo='data:image/png;base64,'+Path('studio/orbit.b64').read_text().strip()
+(out/'Orbit.png').write_bytes(base64.b64decode(photo.split(',')[1]))
 def avatar(x,y,d):
- return f'<clipPath id="portrait"><circle cx="{x+d/2}" cy="{y+d/2}" r="{d/2}"/></clipPath><image x="{x}" y="{y}" width="{d}" height="{d}" clip-path="url(#portrait)" xlink:href="{photo}"/>'
+ return f'''<style>@media(prefers-reduced-motion:no-preference){{.pilot{{animation:float 4s ease-in-out infinite}}.spark{{animation:blink 2s ease-in-out infinite alternate}}}}@keyframes float{{0%,100%{{transform:translateY(0)}}50%{{transform:translateY(-7px)}}}}@keyframes blink{{to{{opacity:.15}}}}</style><g class="pilot"><clipPath id="portrait"><circle cx="{x+d/2}" cy="{y+d/2}" r="{d/2}"/></clipPath><image x="{x}" y="{y}" width="{d}" height="{d}" clip-path="url(#portrait)" xlink:href="{photo}"/><g class="spark" transform="translate({x+d*.255} {y+d*.225})"><path d="M0 -12V12M-12 0H12" stroke="#e5faff" stroke-width="3"/></g></g>'''
 s=Path('studio/eclipse.svg').read_text().split('<text x="65"')[0].replace('<svg ','<svg xmlns:xlink="http://www.w3.org/1999/xlink" ')
 s+=avatar(48,65,140)+text(214,88,'@Suryansh-FSD',26,blue,600)+text(210,156,'Suryansh Dixit',65,white,700)+text(215,201,'Full-stack development  /  Data science',27,muted)
 s+=text(938,170,stars,58,white,700,'middle')+text(938,205,'Total stars',24,muted,400,'middle')
